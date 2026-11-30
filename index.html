@@ -10,9 +10,25 @@
   <meta property="og:image" content="assets/og.png">
   <meta name="theme-color" content="#0f1115">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body class="intro-on">
+  <!-- INTRO -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-center">
+      <svg class="intro-logo" viewBox="-4 -4 72 72" width="120" height="120">
+        <path class="i-frame" pathLength="1" d="M42 6H12a6 6 0 0 0-6 6v40a6 6 0 0 0 6 6h40a6 6 0 0 0 6-6V30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <g class="i-big"><rect x="34" y="6" width="22" height="22" rx="3" fill="#00cfff" transform="rotate(18 45 17)"/></g>
+        <g class="i-s1"><rect x="57" y="34" width="5" height="5" fill="#00cfff" transform="rotate(25 59 36)"/></g>
+        <g class="i-s2"><rect x="28" y="1" width="4" height="4" fill="#00cfff" transform="rotate(30 30 3)"/></g>
+      </svg>
+      <div class="intro-word" id="intro-word">BAN DIGITAL</div>
+      <div class="intro-tag">Breaking All Norms</div>
+      <div class="intro-bar"><i></i></div>
+    </div>
+    <button class="intro-skip" id="intro-skip" type="button">Skip ›</button>
+  </div>
+
   <header class="nav" id="nav">
     <div class="wrap nav-in">
       <a href="#top" class="logo"><img src="assets/logo.svg" alt="" width="34" height="34"><span>BAN <b>Digital</b></span></a>
@@ -110,12 +126,12 @@
           </article>
           <article class="work-item reveal">
             <div class="frame frame-tall">
-              <iframe src="https://bandigital.github.io/weather-app/" title="BAN Weather demo" loading="lazy"></iframe>
+              <iframe src="https://bandigital.github.io/weather-app/?embed=1" title="BAN Weather demo" loading="lazy"></iframe>
             </div>
             <div class="work-text">
               <span class="tag">Web app</span>
               <h3>Weather App</h3>
-              <p>Current conditions, a 24-hour strip and a 7-day forecast for any city in the world, with a sky that changes with the weather.</p>
+              <p>Opens with the weather in New York. Type any city in the bar at the bottom of the widget to see its current conditions, the next 24 hours and a 7-day forecast — the sky changes with the weather.</p>
               <a class="link" href="https://bandigital.github.io/weather-app/" target="_blank" rel="noopener">Open app →</a>
             </div>
           </article>
@@ -176,6 +192,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

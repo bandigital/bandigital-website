@@ -2,6 +2,31 @@
   'use strict';
   const $ = (s) => document.querySelector(s);
 
+  /* intro: logo draws in, letters rise, then the curtain lifts */
+  const intro = document.getElementById('intro');
+  const word = document.getElementById('intro-word');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  word.innerHTML = [...word.textContent].map((ch, i) => {
+    const cls = ch === ' ' ? 'sp' : i >= 4 ? 'hl' : '';
+    return `<span class="${cls}" style="animation-delay:${1.1 + i * 0.06}s">${ch === ' ' ? '&nbsp;' : ch}</span>`;
+  }).join('');
+  let introDone = false;
+  function finishIntro() {
+    if (introDone) return;
+    introDone = true;
+    intro.classList.add('leave');
+    document.body.classList.remove('intro-on');
+    setTimeout(() => document.body.classList.add('ready'), 250);
+    setTimeout(() => intro.classList.add('gone'), 1000);
+  }
+  if (reduceMotion) { introDone = true; intro.classList.add('gone'); document.body.classList.remove('intro-on'); document.body.classList.add('ready'); }
+  else {
+    setTimeout(finishIntro, 2900);
+    document.getElementById('intro-skip').addEventListener('click', finishIntro);
+    intro.addEventListener('click', finishIntro);
+    window.addEventListener('keydown', finishIntro, { once: true });
+  }
+
   /* nav: background on scroll + mobile menu */
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
@@ -26,7 +51,7 @@
     const end = +el.dataset.count;
     let n = 0;
     const tick = () => { n++; el.textContent = n; if (n < end) setTimeout(tick, 120); };
-    setTimeout(tick, 400);
+    setTimeout(tick, reduceMotion ? 0 : 3300);
   });
 
   /* footer year */
