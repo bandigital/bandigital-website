@@ -197,3 +197,4 @@ body.ready .hero-in > *:nth-child(5) { transition-delay: .32s; }
   body.intro-on { overflow: auto; }
   .hero-in > * { opacity: 1; transform: none; }
 }
+.links-row { display: flex; gap: 22px; flex-wrap: wrap; }
