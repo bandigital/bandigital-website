@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- {{generated}} -->
+  <script>
+    // Runs before paint: mark JS as available and skip the intro if it was already shown this session.
+    (function (d) {
+      var c = 'js';
+      try { if (sessionStorage.getItem('ban-intro')) c += ' intro-seen'; } catch (e) {}
+      d.documentElement.className = c;
+      // English page: open /ru/ if the visitor chose Russian before, or on a first visit from a Russian browser
+      if (d.documentElement.lang === 'en') {
+        var l = null;
+        try { l = localStorage.getItem('ban-lang'); } catch (e) {}
+        if ((l || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en')) === 'ru') location.replace('ru/' + location.hash);
+      }
+    })(document);
+  </script>
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  <link rel="alternate" hreflang="en" href="{{site}}">
+  <link rel="alternate" hreflang="ru" href="{{site}}ru/">
+  <link rel="alternate" hreflang="x-default" href="{{site}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{site}}assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="{{root}}assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}style.css?v=5">
+</head>
+<body class="intro-on">
+  <!-- INTRO (shown once per session, only with JavaScript) -->
+  <div class="intro" id="intro">
+    <div class="intro-center" aria-hidden="true">
+      <svg class="intro-logo" viewBox="-4 -4 72 72" width="120" height="120">
+        <path class="i-frame" pathLength="1" d="M42 6H12a6 6 0 0 0-6 6v40a6 6 0 0 0 6 6h40a6 6 0 0 0 6-6V30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <g class="i-big"><rect x="34" y="6" width="22" height="22" rx="3" fill="#00cfff" transform="rotate(18 45 17)"/></g>
+        <g class="i-s1"><rect x="57" y="34" width="5" height="5" fill="#00cfff" transform="rotate(25 59 36)"/></g>
+        <g class="i-s2"><rect x="28" y="1" width="4" height="4" fill="#00cfff" transform="rotate(30 30 3)"/></g>
+      </svg>
+      <div class="intro-word" id="intro-word">BAN DIGITAL</div>
+      <div class="intro-tag">Breaking All Norms</div>
+      <div class="intro-bar"><i></i></div>
+    </div>
+    <button class="intro-skip" id="intro-skip" type="button">{{skip}}</button>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo"><img src="{{root}}assets/logo.svg" alt="" width="34" height="34"><span>BAN <b>Digital</b></span></a>
+      <nav class="links" id="links" aria-label="{{nav_label}}">
+        <a href="#services">{{nav_services}}</a>
+        <a href="#work">{{nav_work}}</a>
+        <a href="#process">{{nav_process}}</a>
+        <a href="#contact" class="btn btn-sm">{{nav_contact}}</a>
+      </nav>
+      <div class="nav-end">
+        <div class="lang-switch" role="group" aria-label="{{lang_label}}">
+          <a href="{{en_href}}" lang="en" hreflang="en" data-lang="en"{{en_current}}>EN</a>
+          <a href="{{ru_href}}" lang="ru" hreflang="ru" data-lang="ru"{{ru_current}}>RU</a>
+        </div>
+        <button class="burger" id="burger" type="button" aria-label="{{menu}}" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="hero-bg" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <p class="eyebrow">{{hero_eyebrow}}</p>
+        <h1>{{hero_h1_a}} <span class="accent">{{hero_h1_b}}</span></h1>
+        <p class="lead">{{hero_lead}}</p>
+        <div class="cta">
+          <a href="#contact" class="btn">{{cta_start}}</a>
+          <a href="#work" class="btn btn-ghost">{{cta_work}}</a>
+        </div>
+        <ul class="facts">
+          <li><b>5</b><span>{{fact_services}}</span></li>
+          <li><b>3</b><span>{{fact_demos}}</span></li>
+          <li><b>RU · EN</b><span>{{fact_lang}}</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="wrap">
+        <p class="eyebrow">{{services_eyebrow}}</p>
+        <h2>{{services_h2}}</h2>
+        <div class="grid services">
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div>
+            <h3>{{s1_title}}</h3>
+            <p>{{s1_text}}</p>
+            <ul><li>{{s1_a}}</li><li>{{s1_b}}</li><li>{{s1_c}}</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg></div>
+            <h3>{{s2_title}}</h3>
+            <p>{{s2_text}}</p>
+            <ul><li>{{s2_a}}</li><li>{{s2_b}}</li><li>{{s2_c}}</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></svg></div>
+            <h3>{{s3_title}}</h3>
+            <p>{{s3_text}}</p>
+            <ul><li>{{s3_a}}</li><li>{{s3_b}}</li><li>{{s3_c}}</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+            <h3>{{s4_title}}</h3>
+            <p>{{s4_text}}</p>
+            <ul><li>{{s4_a}}</li><li>{{s4_b}}</li><li>{{s4_c}}</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 7-7 11-7-11z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 3v6.4"/></svg></div>
+            <h3>{{s5_title}}</h3>
+            <p>{{s5_text}}</p>
+            <ul><li>{{s5_a}}</li><li>{{s5_b}}</li><li>{{s5_c}}</li></ul>
+          </article>
+          <article class="card card-cta reveal">
+            <h3>{{s6_title}}</h3>
+            <p>{{s6_text}}</p>
+            <a href="#contact" class="btn">{{s6_btn}}</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">{{work_eyebrow}}</p>
+        <h2>{{work_h2}}</h2>
+        <div class="work">
+          <article class="work-item reveal">
+            <div class="frame">
+              <iframe src="https://bandigital.github.io/3d-viewer/?embed=1&amp;v=5" title="{{w1_title}}" loading="lazy" allow="fullscreen"></iframe>
+              <button class="frame-cover" type="button">{{tap_demo}}</button>
+            </div>
+            <div class="work-text">
+              <span class="tag">{{w1_tag}}</span>
+              <h3>{{w1_title}}</h3>
+              <p>{{w1_text}}</p>
+              <div class="links-row">
+                <a class="link" href="https://bandigital.github.io/3d-viewer/" target="_blank" rel="noopener">{{open_full}}</a>
+                <a class="link" href="https://bandigital.github.io/3d-viewer/planner/" target="_blank" rel="noopener">{{w1_planner}}</a>
+              </div>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="frame frame-tall">
+              <iframe src="https://bandigital.github.io/weather-app/?embed=1{{weather_lang}}" title="{{w2_title}}" loading="lazy"></iframe>
+              <button class="frame-cover" type="button">{{tap_demo}}</button>
+            </div>
+            <div class="work-text">
+              <span class="tag">{{w2_tag}}</span>
+              <h3>{{w2_title}}</h3>
+              <p>{{w2_text}}</p>
+              <a class="link" href="https://bandigital.github.io/weather-app/{{weather_lang_q}}" target="_blank" rel="noopener">{{open_app}}</a>
+            </div>
+          </article>
+          <article class="work-item reveal">
+            <div class="frame frame-tall">
+              <iframe src="https://bandigital.github.io/dentition-viewer/" title="{{w3_title}}" loading="lazy" allow="fullscreen"></iframe>
+              <button class="frame-cover" type="button">{{tap_demo}}</button>
+            </div>
+            <div class="work-text">
+              <span class="tag">{{w3_tag}}</span>
+              <h3>{{w3_title}}</h3>
+              <p>{{w3_text}}</p>
+              <div class="links-row">
+                <a class="link" href="https://bandigital.github.io/dentition-viewer/" target="_blank" rel="noopener">{{open_full}}</a>
+                <a class="link" href="https://github.com/bandigital/dentition-viewer" target="_blank" rel="noopener">{{source}}</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section">
+      <div class="wrap">
+        <p class="eyebrow">{{process_eyebrow}}</p>
+        <h2>{{process_h2}}</h2>
+        <ol class="steps">
+          <li class="reveal"><b>01</b><h3>{{p1_title}}</h3><p>{{p1_text}}</p></li>
+          <li class="reveal"><b>02</b><h3>{{p2_title}}</h3><p>{{p2_text}}</p></li>
+          <li class="reveal"><b>03</b><h3>{{p3_title}}</h3><p>{{p3_text}}</p></li>
+          <li class="reveal"><b>04</b><h3>{{p4_title}}</h3><p>{{p4_text}}</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-alt">
+      <div class="wrap contact">
+        <div>
+          <p class="eyebrow">{{contact_eyebrow}}</p>
+          <h2>{{contact_h2}}</h2>
+          <p class="lead">{{contact_lead}}</p>
+          <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{location}}</p>
+          <div class="channels">
+            <a class="channel" href="mailto:bandigital1@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><div><small>Email</small>bandigital1@gmail.com</div></a>
+            <a class="channel" href="https://t.me/+996709814873" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.2M21 4l-3.2 15-8.8-5.8M21 4L9 13.2v5.6l3.1-3.3"/></svg><div><small>Telegram</small>+996 709 814 873</div></a>
+            <a class="channel" href="https://wa.me/971582015007" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg><div><small>WhatsApp</small>+971 58 201 5007</div></a>
+          </div>
+        </div>
+        <form class="form card" id="form" data-subject="{{mail_subject}}" data-l-name="{{f_name}}" data-l-contact="{{f_contact}}" data-l-service="{{f_service}}">
+          <h3>{{form_h3}}</h3>
+          <label>{{f_name}}<input name="name" required autocomplete="name"></label>
+          <label>{{f_contact}}<input name="contact" required></label>
+          <label>{{f_service}}
+            <select name="service">
+              <option>{{s1_title}}</option><option>{{s2_title}}</option><option>{{s3_title}}</option>
+              <option>{{s4_title}}</option><option>{{s5_title}}</option><option>{{f_other}}</option>
+            </select>
+          </label>
+          <label>{{f_message}}<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit">{{f_send}}</button>
+          <p class="muted small">{{f_note}}</p>
+          <div class="form-fallback" id="form-fallback" role="status" hidden>
+            <p>{{fb_text}}</p>
+            <div class="fb-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="copy-mail" data-done="{{fb_copied}}">{{fb_copy}}</button>
+              <a class="btn btn-sm" href="https://t.me/+996709814873" target="_blank" rel="noopener">{{fb_telegram}}</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-in">
+      <a href="#top" class="logo"><img src="{{root}}assets/logo.svg" alt="" width="28" height="28"><span>BAN <b>Digital</b></span></a>
+      <p class="muted">© <span id="year">2026</span> BAN Digital · Breaking All Norms</p>
+      <a class="muted" href="https://github.com/bandigital" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="{{root}}script.js?v=5"></script>
+</body>
+</html>
